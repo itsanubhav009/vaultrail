@@ -1,0 +1,53 @@
+# Needs JWT_SECRET, POSTGRES_PASSWORD, ADMIN_EMAIL and ADMIN_PASSWORD in the environment or in an
+# untracked .env file. There are no defaults for secrets.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vaultrail
+      POSTGRES_USER: vaultrail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaultrail -d vaultrail"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    # The event stream lives here, so it is written to disk and never evicted.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/vaultrail
+      DATABASE_USER: vaultrail
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET, for example with openssl rand -hex 32}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      LOCKING_MODE: ${LOCKING_MODE:-PESSIMISTIC}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+      # Health and metrics, for this machine only.
+      - "127.0.0.1:${APP_MANAGEMENT_PORT:-9091}:9091"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:
