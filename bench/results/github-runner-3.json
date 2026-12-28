@@ -1,0 +1,132 @@
+{
+  "measuredAt": "2026-12-28T11:29:23Z",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "postgres": "16.16",
+  "commit": "ebe453a",
+  "parts": [
+    {
+      "locking": "PESSIMISTIC",
+      "contention": "spread",
+      "wallets": 200,
+      "clients": 32,
+      "seconds": 30,
+      "committed": 16513,
+      "gaveUp503": 0,
+      "committedPerSecond": 550,
+      "latencyMs": {
+        "median": 54.853582,
+        "p95": 93.9348112,
+        "p99": 125.07544583999999,
+        "max": 254.948262
+      },
+      "allChecksPassed": true,
+      "conflictsIncludingWarmup": {
+        "version": 0,
+        "deadlock": 0,
+        "lockTimeout": 0
+      },
+      "reconciliation": {
+        "clean": true,
+        "wallets": 203,
+        "entries": 45968,
+        "mismatchedWallets": 0,
+        "imbalanceByCurrency": {
+          "INR": 0
+        }
+      }
+    },
+    {
+      "locking": "PESSIMISTIC",
+      "contention": "hot",
+      "wallets": 4,
+      "clients": 32,
+      "seconds": 30,
+      "committed": 15560,
+      "gaveUp503": 0,
+      "committedPerSecond": 519,
+      "latencyMs": {
+        "median": 32.931805999999995,
+        "p95": 217.21018624999996,
+        "p99": 372.6878853199999,
+        "max": 901.787612
+      },
+      "allChecksPassed": true,
+      "conflictsIncludingWarmup": {
+        "version": 0,
+        "deadlock": 0,
+        "lockTimeout": 0
+      },
+      "reconciliation": {
+        "clean": true,
+        "wallets": 7,
+        "entries": 37016,
+        "mismatchedWallets": 0,
+        "imbalanceByCurrency": {
+          "INR": 0
+        }
+      }
+    },
+    {
+      "locking": "OPTIMISTIC",
+      "contention": "spread",
+      "wallets": 200,
+      "clients": 32,
+      "seconds": 30,
+      "committed": 23844,
+      "gaveUp503": 0,
+      "committedPerSecond": 795,
+      "latencyMs": {
+        "median": 36.118464,
+        "p95": 71.46364494999993,
+        "p99": 102.05693261999994,
+        "max": 333.666021
+      },
+      "allChecksPassed": true,
+      "conflictsIncludingWarmup": {
+        "version": 6962,
+        "deadlock": 0,
+        "lockTimeout": 0
+      },
+      "reconciliation": {
+        "clean": true,
+        "wallets": 203,
+        "entries": 60616,
+        "mismatchedWallets": 0,
+        "imbalanceByCurrency": {
+          "INR": 0
+        }
+      }
+    },
+    {
+      "locking": "OPTIMISTIC",
+      "contention": "hot",
+      "wallets": 4,
+      "clients": 32,
+      "seconds": 30,
+      "committed": 11754,
+      "gaveUp503": 639,
+      "committedPerSecond": 392,
+      "latencyMs": {
+        "median": 15.506385,
+        "p95": 450.95108259999995,
+        "p99": 627.47822288,
+        "max": 841.886832
+      },
+      "allChecksPassed": true,
+      "conflictsIncludingWarmup": {
+        "version": 39721,
+        "deadlock": 0,
+        "lockTimeout": 0
+      },
+      "reconciliation": {
+        "clean": true,
+        "wallets": 7,
+        "entries": 26438,
+        "mismatchedWallets": 0,
+        "imbalanceByCurrency": {
+          "INR": 0
+        }
+      }
+    }
+  ]
+}

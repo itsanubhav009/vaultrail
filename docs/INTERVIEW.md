@@ -26,8 +26,10 @@ is left without the locks").
 It depends on how often two requests want the same row. If rarely, optimistic never waits and holds no
 lock while it thinks. If often, optimistic throws away finished work: every loser repeats its
 transaction, while in pessimistic mode it only waits. Money services have hot rows, such as a large
-merchant's wallet, so pessimistic is the default. `bench/run.sh` compares them on spread and on hot
-wallets.
+merchant's wallet, so pessimistic is the default. I measured both three times: on
+4 hot wallets pessimistic committed 14% to 53% more transfers and refused none, while optimistic refused
+5% to 12% after its retries. Spread over 200 wallets, optimistic was 1% to 45% faster
+([BENCHMARK.md](BENCHMARK.md)).
 
 **4. Why is the retry loop outside the transaction?**
 

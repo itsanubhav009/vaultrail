@@ -4,7 +4,7 @@
 #
 # Needs k6, jq, psql and a running Postgres and Redis. BENCH_DB is DROPPED and created again.
 #   DB_HOST=127.0.0.1 DB_PORT=5432 DB_USER=vaultrail REDIS_URL=redis://127.0.0.1:6379/1 bench/run.sh
-# Results: one JSON file per part and summary.json in RESULTS_DIR (default bench/results).
+# Results: one JSON file per part and summary.json in RESULTS_DIR (default target/bench).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -17,7 +17,7 @@ MANAGEMENT_PORT="${MANAGEMENT_PORT:-18091}"
 export CLIENTS="${CLIENTS:-32}" SECONDS_PER_PART="${SECONDS_PER_PART:-20}" WARMUP_SECONDS="${WARMUP_SECONDS:-10}"
 SPREAD_WALLETS="${SPREAD_WALLETS:-200}"
 HOT_WALLETS="${HOT_WALLETS:-4}"
-RESULTS_DIR="${RESULTS_DIR:-bench/results}"
+RESULTS_DIR="${RESULTS_DIR:-target/bench}"
 java="${JAVA_HOME:+$JAVA_HOME/bin/}java"
 
 [[ "$BENCH_DB" == *_bench ]] || { echo "BENCH_DB must end in _bench, because it is dropped" >&2; exit 1; }

@@ -28,6 +28,19 @@ concurrency test runs in both modes.
 `LostUpdateControlIT` is the control experiment: ten withdrawals without locking, on the same database,
 lose nine updates.
 
+## Which locking mode is faster?
+
+It depends on whether requests want the same wallets. Transfers per second in three runs on GitHub's
+4-CPU machines, where the load generator, the service and both databases share those CPUs:
+
+| | Spread over 200 wallets | On 4 hot wallets |
+|---|---|---|
+| Pessimistic | 401 / 614 / 550 | **201 / 476 / 519**, none refused |
+| Optimistic | **443 / 623 / 795** | 176 / 311 / 392, 5–12% refused after retries |
+
+The whole ledger was reconciled after each part, and was clean every time. Latencies, method and limits
+are in [docs/BENCHMARK.md](docs/BENCHMARK.md).
+
 ## Run it
 
 With Docker:
@@ -100,4 +113,4 @@ key can be sent again.
 ## Read next
 
 [docs/DESIGN.md](docs/DESIGN.md) explains the decisions, [docs/INTERVIEW.md](docs/INTERVIEW.md) the
-hard questions and the limitations, and [docs/BENCHMARK.md](docs/BENCHMARK.md) how load is measured.
+hard questions and the limitations, and [docs/BENCHMARK.md](docs/BENCHMARK.md) the load test.
