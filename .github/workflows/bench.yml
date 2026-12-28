@@ -1,0 +1,55 @@
+# The load test on clean machines, three times, because one run says nothing about the spread.
+#   gh workflow run bench.yml
+name: bench
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  K6_VERSION: v2.4.0
+  K6_SHA256: 5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2, 3]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: vaultrail, POSTGRES_PASSWORD: bench, POSTGRES_DB: vaultrail }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U vaultrail" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B -ntp -q package -DskipTests
+      - name: Install k6
+        run: |
+          curl -sSL --fail --retry 5 -o k6.tar.gz \
+            "https://github.com/grafana/k6/releases/download/$K6_VERSION/k6-$K6_VERSION-linux-amd64.tar.gz"
+          echo "$K6_SHA256  k6.tar.gz" | sha256sum --check
+          sudo tar xzf k6.tar.gz -C /usr/local/bin --strip-components=1 "k6-$K6_VERSION-linux-amd64/k6"
+      - run: bench/run.sh
+        env:
+          DB_PASSWORD: bench
+          REDIS_URL: redis://127.0.0.1:6379
+          SECONDS_PER_PART: "30"
+          RESULTS_DIR: out
+      - run: mv out/summary.json "github-runner-${{ matrix.repeat }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.repeat }}
+          path: github-runner-*.json
