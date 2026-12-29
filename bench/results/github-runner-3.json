@@ -2,7 +2,7 @@
   "measuredAt": "2026-12-28T11:29:23Z",
   "cpu": "Intel(R) Xeon(R) 6975P-C",
   "postgres": "16.16",
-  "commit": "ebe453a",
+  "commit": "6d611ec",
   "parts": [
     {
       "locking": "PESSIMISTIC",

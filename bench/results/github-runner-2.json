@@ -2,7 +2,7 @@
   "measuredAt": "2026-12-28T11:28:29Z",
   "cpu": "AMD EPYC 9V45 96-Core Processor",
   "postgres": "16.16",
-  "commit": "ebe453a",
+  "commit": "6d611ec",
   "parts": [
     {
       "locking": "PESSIMISTIC",
